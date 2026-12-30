@@ -26,6 +26,8 @@ title: Converting Bootleg Games into an N-Card Flashcart
 
         [Back up block 0](https://github.com/ApacheThunder/nrioTool/blob/2.3/docs/diagnose-and-back-up.md) first. Then choose **Utility Menu → Recovery → Advanced NAND tools → Patch safe mode for DSi**. Follow the prompts and wait for verification.
 
+        If you need to replace a damaged safe-mode ROM, see the [recovery downloads by ARM9 CRC and ARM7 code](https://github.com/nextcode4u/DLDI-REA-Decomp/tree/main/n-card/recovery/safe-mode). For single-game conversion, use the downloads below.
+
 1. Under **Dump Cart Data**, choose **Dump bootleg SRL** if available to back up the original game.
 
     - **Optional:** For a complete copy of the cart's flash memory, choose **Full NAND dump to DSi SD**. You can skip this step and still convert the cart.
