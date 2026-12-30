@@ -18,7 +18,7 @@ title: N-Card & Clones
 
     Use this method on a modded DSi, DSi XL, 3DS or 2DS. nrioTool includes XuluMenu.
 
-    1. Download and extract [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/latest/download/nrioTool.zip).
+    1. Download and extract [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/download/2.3/nrioTool.zip).
     1. Copy the `nrioFiles` folder and your `.nds` games to the root of your console's SD card. Keep any existing backups in `nrioFiles`.
     1. Copy the launcher for your console to the SD card root.
 
@@ -26,7 +26,7 @@ title: N-Card & Clones
         - **3DS / 2DS** — `nrioTool.cia`
 
     1. With the console off, insert both cards. On DSi, launch `nrioTool.nds` from your homebrew menu. On 3DS, install `nrioTool.cia` with FBI and open it from the HOME Menu.
-    1. Select **Check Cart** and press **A** for [Guided Setup](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md#guided-setup). Back up your files and saves before updating. **Formatting erases the cart.**
+    1. Select **Check Cart** and press **A** for [Guided Setup](https://github.com/ApacheThunder/nrioTool/blob/2.3/docs/update-and-format.md#guided-setup). Back up your files and saves before updating. **Formatting erases the cart.**
     1. Choose **Install XuluMenu** when prompted. nrioTool backs up the stock menu to `DSYSTEM/XMENU.BAK` automatically. If you already have a working uDisk 1.45 setup, you can keep your firmware.
     1. Open **File Browser**. On **SD Card**, highlight a game, press **X** and select **Copy**.
     1. Press **L** or **R** to switch to **N-Card**. Press **X**, select **Paste here** and confirm with **A**.
@@ -41,7 +41,7 @@ title: N-Card & Clones
 
         - Save a copy of the original stock `xmenu.dat` on your computer.
         - On the N-Card, copy the stock file into `DSYSTEM` and rename the copy to `XMENU.BAK`. Verify that `DSYSTEM/XMENU.BAK` matches the original. **Keep any existing backup.** If XuluMenu is already installed, don't use it as the stock backup.
-        - Extract `xmenu.dat` from [XuluMenu.zip](https://github.com/ApacheThunder/XuluMenu/releases/latest/download/xulumenu.zip) to the root of the N-Card, replacing the root file.
+        - Extract `xmenu.dat` from [XuluMenu.zip](https://github.com/ApacheThunder/XuluMenu/releases/download/1.6/xulumenu.zip) to the root of the N-Card, replacing the root file.
     1. Copy your `.nds` files to the root of the N-Card or a folder of your choice.
     1. Eject the drive, turn off the DS and remove the writer. Start the N-Card and select a game.
 

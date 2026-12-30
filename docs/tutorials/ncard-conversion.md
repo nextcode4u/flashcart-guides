@@ -17,7 +17,7 @@ title: Converting Bootleg Games into an N-Card Flashcart
 
 ### Before You Start
 
-1. Download and extract [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/latest/download/nrioTool.zip). Copy `nrioTool.nds` and the `nrioFiles` folder to the root of your DSi SD card.
+1. Download and extract [nrioTool 2.3](https://github.com/ApacheThunder/nrioTool/releases/download/2.3/nrioTool.zip). Copy `nrioTool.nds` and the `nrioFiles` folder to the root of your DSi SD card.
 1. With the DSi off, insert both cards. Launch nrioTool from the SD card and select **Check Cart**. Continue with conversion only if you see `Direct boot DS ROM found.`
 
     !!! tip "Already have stock safe mode?"
@@ -34,17 +34,24 @@ title: Converting Bootleg Games into an N-Card Flashcart
 
 ### Conversion Guide
 
-=== "nrioTool"
+=== "nrioTool 2.3"
 
-    !!! note "Check your nrioTool version"
+    nrioTool includes uDisk 1.45. For a direct-boot cart, you also need one DSi-patched safe-mode file.
 
-        The development build includes safe mode and uDisk 1.45. **Release 2.3** still needs a [matching DSi-patched safe-mode ROM](https://github.com/ApacheThunder/nrioTool/blob/2.3/docs/safe-mode.md#convert-a-direct-boot-cart) at `nrioFiles/safe-replacement.nds` or the original Unlaunch method.
+    1. In **Check Cart**, press **Right** to reach **Boot spare check** (page 5/7). Scroll down with the D-pad and check **ARM7 p1**, **ARM7 p4** and **ARM7 p5**.
+    1. Download **only the file matching all three entries**. Both files have the same name.
 
-    1. In the development build, move any old `safe-replacement.nds` out of `nrioFiles` to use the bundled copy. Launch `nrioTool.nds` from the SD card root.
-    1. Open **Check Cart** and choose **Review cart conversion** when offered. The preview checks the cart without writing to it. Look for `Source: bundled safe mode`. If a check fails, stop and review `nrioFiles/CONVERSION-PREVIEW.TXT`.
-    1. Press **A** to review the installation. nrioTool backs up the affected blocks. Hold **L + R** and press **A** to confirm. Wait for all rewritten blocks to verify.
-    1. Press **A** for setup. Keep an existing filesystem. If the cart has no FAT map, choose **Review Quick Format 64 KiB** only after checking your backups. **Formatting erases all files and saves.**
-    1. Choose **XuluMenu and restore files**. Confirm the installation, wait for verification and restart the cart to check that the browser opens.
+        - `1918027E match` — [Download safe-replacement.nds for 1918027E](../assets/ncard/1918027E/safe-replacement.nds){ download="safe-replacement.nds" }
+        - `1118027E match` — [Download safe-replacement.nds for 1118027E](../assets/ncard/1118027E/safe-replacement.nds){ download="safe-replacement.nds" }
+
+        If the entries differ, are unreadable or show another value, stop. Don't choose by cart name or capacity. A match alone doesn't guarantee compatibility.
+
+    1. Power off the DSi. On your computer, put the downloaded file in the SD card's `nrioFiles` folder. The full path should be `sd:/nrioFiles/safe-replacement.nds`.
+    1. Reinsert the SD card, launch nrioTool and open **Utility Menu → Recovery → Advanced NAND tools → Preview cart conversion**.
+    1. Look for `All checks passed. No writes.` If the preview fails, stop and check `nrioFiles/CONVERSION-PREVIEW.TXT`.
+    1. Press **B** to return to **Advanced NAND tools** and choose **Convert direct-boot cart**. Review the backup location and changes. Hold **L + R** and press **A** to confirm. Wait for `All rewritten blocks verified.`
+    1. Press **A** for setup. Keep existing files if offered. If no FAT map was found, choose **Review Quick Format 64 KiB** only after verifying your backups. **Formatting erases all files and saves.**
+    1. After formatting, choose **XuluMenu and restore files**. If you kept an existing filesystem, choose **Install XuluMenu** from the main menu. Wait for verification before restarting the cart.
 
     !!! tip "Keep your conversion backup"
 
