@@ -2,67 +2,77 @@
 title: Converting Bootleg Games into an N-Card Flashcart
 ---
 
-![NCard](../images/ncardbootlegback.jpg){ align=right width="115"}
+![Back of an N-Card bootleg](../images/ncardbootlegback.jpg){ align=right width="115"}
 # Converting Bootleg Games into an N-Card Flashcart
 
----
+!!! info "Cart Info"
 
-!!! warning "N-Card Carts"
+    This guide is for N-Card clones that start a single game. Look for **ASIC** or **ASNAND** near the pins on the back. The label alone can't identify the hardware.
 
-    This tutorial only applies to N-Card based hardware. The best way to verify this is to check the back of the cart where the pins are located and look for text saying "**ASIC**" or "**ASNAND**". The label is not a reliable way to determine this as some bootleg games are not based on the N-Card hardware and cannot be modified.
+    If your cart already opens a file browser, follow the [N-Card setup guide](../cart-guides/ncard.md) instead.
 
-    This tutorial requires a Nintendo DSi with Unlaunch. This guide cannot be performed on a Nintendo 3DS.
+!!! warning "Back up the original game and save first"
 
-### Setup Guide:
+    Conversion can overwrite the game. Formatting erases the cart's files and saves. Keep your DSi plugged in and leave the cart inserted during writes.
 
-1. Ensure your Nintendo DSi system has Unlaunch installed, as it is a requirement for this guide to work. [Follow this guide](https://dsi.cfw.guide/installing-unlaunch.html) on installing Unlaunch on your Nintendo DSi.
+### Before You Start
 
-1. Download [GodMode9i](https://github.com/DS-Homebrew/GodMode9i/releases/download/v3.7.0/GodMode9i.nds) and place it on the root of your DSi SD card.
+1. Download and extract [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/latest/download/nrioTool.zip). Copy `nrioTool.nds` and the `nrioFiles` folder to the root of your DSi SD card.
+1. With the DSi off, insert both cards. Launch nrioTool from the SD card and select **Check Cart**. Continue with conversion only if you see `Direct boot DS ROM found.`
 
-1. Download the [N-Card Conversion Package](../assets/N-Card-Conversion.zip) and extract it. Place the extracted `N-Card Conversion` folder on to the root of your DSi SD Card.
+    !!! tip "Already have stock safe mode?"
 
-1. Insert your Game into the console and power it on.
+        If **Boot tables** shows **Stock safe mode** as the primary entry, skip conversion. For DSi compatibility, nrioTool can prepare the patch from the cart itself. **No separate ROM is required.**
 
-1. Launch Unlaunch's file browser by holding `A` + `B` while powering on your console. Navigate to the `N-Card Conversion` folder. Launch the `uDisk.nds` file while holding `Start` + `Select`. Unlaunch lists .nds files in alphabetical order by folder, so if you have many .nds files, you may have to scroll until you find it. This is the only file that must be loaded via Unlaunch.
+        [Back up block 0](https://github.com/ApacheThunder/nrioTool/blob/2.3/docs/diagnose-and-back-up.md) first. Then choose **Utility Menu → Recovery → Advanced NAND tools → Patch safe mode for DSi**. Follow the prompts and wait for verification.
 
-1. You will now be shown a formatting screen. Select the `FULL FORMAT` option. It will check the N-Card for bad blocks and perform a full format.
+1. Under **Dump Cart Data**, choose **Dump bootleg SRL** if available to back up the original game.
 
-    !!! warning
+    - **Optional:** For a complete copy of the cart's flash memory, choose **Full NAND dump to DSi SD**. You can skip this step and still convert the cart.
 
-        Do not power off your console while uDisk is formatting the cart, this may cause your game cart to become bricked!
+1. Open **Utility Menu → Recovery → Back up SRAM (read only)** and press **A** to capture the active 256 KiB of save memory. This skips NAND save banks. Check your backups before continuing.
 
-1. The formatting process is complete once it says `please copy xmenu.dat to card!`. Power off your console.
+### Conversion Guide
 
-1. Power on your console and launch GodMode9i from Twilightmenu++ or Unlaunch. Enter the `[sd:]` drive and nagivate to the `N-Card Conversion` folder. Highlight `autorun1.nds` and press `Y` to copy it to the clipboard.
+=== "nrioTool"
 
-1. Back out to the drive screen and enter the `[fat:]` drive. Press `Y` to paste and select the `Copy files` option.
+    !!! note "Check your nrioTool version"
 
-1. Power off your console while holding `A` + `B` to boot into Unlaunch. Load up the `uDisk.nds` file again, this time without holding any buttons. You will be asked if you would like to update uDisk, press `A` to continue. The update process will stop at 88%; this is normal. Once it reaches 88%, wait a few seconds, then power off the console.
+        The development build includes safe mode and uDisk 1.45. **Release 2.3** still needs a [matching DSi-patched safe-mode ROM](https://github.com/ApacheThunder/nrioTool/blob/2.3/docs/safe-mode.md#convert-a-direct-boot-cart) at `nrioFiles/safe-replacement.nds` or the original Unlaunch method.
 
-    !!! tip
+    1. In the development build, move any old `safe-replacement.nds` out of `nrioFiles` to use the bundled copy. Launch `nrioTool.nds` from the SD card root.
+    1. Open **Check Cart** and choose **Review cart conversion** when offered. The preview checks the cart without writing to it. Look for `Source: bundled safe mode`. If a check fails, stop and review `nrioFiles/CONVERSION-PREVIEW.TXT`.
+    1. Press **A** to review the installation. nrioTool backs up the affected blocks. Hold **L + R** and press **A** to confirm. Wait for all rewritten blocks to verify.
+    1. Press **A** for setup. Keep an existing filesystem. If the cart has no FAT map, choose **Review Quick Format 64 KiB** only after checking your backups. **Formatting erases all files and saves.**
+    1. Choose **XuluMenu and restore files**. Confirm the installation, wait for verification and restart the cart to check that the browser opens.
 
-        At this stage you may now continue using a Slot 2 USB adapter on a DS/DS Lite system if you prefer, as the cartridge now has a working uDisk installed. You can follow the below steps but instead copying & deleting the required files from a computer.
+    !!! tip "Keep your conversion backup"
 
-1. Power on your console and launch GodMode9i via Unlaunch or Twilightmenu++. Enter the `[sd:]` drive and nagivate to the `N-Card Conversion` folder. Highlight `DSYSTEM` and press the `L` trigger, then highlight `xmenu.dat` and press the `L` trigger. Press `Y` to copy the two files to the clipboard.
+        Keep the `nrioFiles/region-NNN` folder on your SD card. **Restore saved conversion** can undo the boot changes. It can't recover files erased by formatting.
 
-1. Back out to the drive screen and enter the `[fat:]` drive. Press `Y` to paste and select the `Copy files` option.
+=== "Unlaunch (Original Method)"
 
-1. Highlight `autorun1.nds` and Press `X` to delete it, press `A` to confirm.
+    This method requires a DSi or DSi XL with [Unlaunch](https://dsi.cfw.guide/installing-unlaunch.html). It installs stock XMenu and **erases the cart**. You can't use this method on a 3DS.
 
-1. Reboot your console and boot the cart, it should now boot into the xmenu interface. Your bootleg game has now been converted into an N-Card flashcart! The capacity of your N-Card will be shown at the top left of the screen.
+    1. Copy [GodMode9i.nds](https://github.com/DS-Homebrew/GodMode9i/releases/download/v3.7.0/GodMode9i.nds) and the extracted [N-Card Conversion](../assets/N-Card-Conversion.zip) folder to the root of your DSi SD card.
+    1. Hold **A + B** while powering on the DSi. In Unlaunch, highlight `N-Card Conversion/uDisk.nds` and hold **Start + Select** while launching it.
+    1. Choose **FULL FORMAT**. Wait for `please copy xmenu.dat to card!` before powering off.
+    1. Open GodMode9i. In `[sd:]/N-Card Conversion`, highlight `autorun1.nds` and press **Y**. Press **B** to return to the drive list, open `[fat:]`, press **Y** and choose **Copy files**.
+    1. Restart into Unlaunch. Launch `uDisk.nds` without holding any buttons and press **A** to update.
 
-    !!! tip
+        !!! warning "Only for the original conversion package"
 
-        You may now copy .NDS files to the N-Card via GodMode9i on a DSi or 3DS, or via a Slot 2 USB Adapter with a DS/DS Lite. Bear in mind that the N-Card xmenu does not contain any anti-piracy patches so you may wish to patch your ROMs where necessary, and ROMs larger than 256MB cannot be played on xmenu, for both these issues you may use an alternative loader instead such as Twilightmenu++.
+            The bundled updater stops at **88%**. Wait several seconds at that point before powering off. Never use this percentage as a stopping point in nrioTool.
+
+    1. In GodMode9i, mark `DSYSTEM` and `xmenu.dat` in the conversion folder with **L**. Copy both to the root of `[fat:]` as before.
+    1. On `[fat:]`, select `autorun1.nds`, press **X** and confirm deletion with **A**. Restart the cart and check that XMenu opens.
 
 ### Testing the SRAM Battery
 
-The N-Card and it's clones typically use an SRAM chip with a small coin cell in order to hold save data of currently running game. When the console powered off and then powered back on, this save data is then written back to the N-Card's internal flash storage from the SRAM.
+The battery keeps your latest save in memory while the console is off. You can test it without writing to the cart.
 
-On some units, usually due to age, this battery may not hold much of a charge, or sometimes no charge at all, leading to the contents of the SRAM being lost if the console is powered off, or powered off for too long. This usually results in a corrupted or lost save file. In order to test the battery on your N-Card, you can use nrioSaveTester.
+1. In nrioTool, open **Utility Menu → Saves → SRAM battery check**. Press **A** to save a reference copy to the SD card. If the data is blank or unstable, the test can't start.
+1. Power off, remove the cart and note the time. Try an hour first, then overnight.
+1. Reinsert the same cart and launch nrioTool directly from SD without starting a game or cart menu. Return to **SRAM battery check** and press **X** to compare. A match confirms the save survived that interval.
 
-1. Download [nrioSaveTester](https://github.com/ApacheThunder/nrioSaveTester/releases/download/1.1/nrioSaveTester.nds) and copy it to the internal storage of your N-Card.
-
-1. Boot the N-Card and highlight the the `nrioSaveTester.nds` file. Hold Select and Use the D-Pad left or right to select the "4 KBit" save option on the top screen, then press `A` to load it. Press `B` to write a new save file. Press `A` to power off your console.
-
-1. You can now choose how long to wait before testing the save again. To test the save, Power on your console and boot the N-Card and launch the `nrioSaveTester.nds` file. Press `A` to test the save, then press `A` to power off your console. An example can be waiting an hour then testing, then a day and then a week. When the save test fails, the time difference between last testing the save and now should indicate roughly how long the SRAM battery can hold a charge for.
+[Copy games to your N-Card :octicons-arrow-right-16:](../cart-guides/ncard.md){ .md-button }
